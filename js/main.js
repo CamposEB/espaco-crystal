@@ -24,6 +24,9 @@
     var dateValue = document.getElementById('q-date').value;
     var guests = document.getElementById('q-guests').value.trim();
     var notes = document.getElementById('q-notes').value.trim();
+    var time = document.getElementById('q-time').value;
+    var duration = document.getElementById('q-duration').value.trim();
+    var extras = Array.prototype.map.call(form.querySelectorAll('input[name="extras"]:checked'), function (c) { return c.value; });
     var error = document.getElementById('quote-error');
     if (!name || !type || !guests) {
       error.hidden = false;
@@ -42,6 +45,9 @@
       lines.push('Data prevista: ' + parts[2] + '/' + parts[1] + '/' + parts[0]);
     }
     lines.push('Nº aproximado de convidados: ' + guests);
+    if (time) lines.push('Horário previsto: ' + time);
+    if (duration) lines.push('Duração: ' + duration);
+    if (extras.length) lines.push('Procuro: ' + extras.join(', '));
     if (notes) lines.push('Observações: ' + notes);
     window.open('https://wa.me/5521981717172?text=' + encodeURIComponent(lines.join('\n')), '_blank', 'noopener');
   });
@@ -63,4 +69,32 @@
     });
   }, { threshold: 0.12 });
   items.forEach(function (el) { observer.observe(el); });
+})();
+
+// Lightbox da galeria e das seções de fotos
+(function () {
+  var imgs = Array.prototype.slice.call(document.querySelectorAll('.gallery img, .use-photos img'));
+  var box = document.getElementById('lightbox');
+  if (!box || !imgs.length) return;
+  var lbImg = document.getElementById('lb-img');
+  var idx = 0;
+  function show(i) {
+    idx = (i + imgs.length) % imgs.length;
+    lbImg.src = imgs[idx].src;
+    lbImg.alt = imgs[idx].alt;
+    box.hidden = false;
+    document.body.style.overflow = 'hidden';
+  }
+  function close() { box.hidden = true; document.body.style.overflow = ''; }
+  imgs.forEach(function (img, i) { img.addEventListener('click', function () { show(i); }); });
+  box.querySelector('.lb-close').addEventListener('click', close);
+  box.querySelector('.lb-prev').addEventListener('click', function () { show(idx - 1); });
+  box.querySelector('.lb-next').addEventListener('click', function () { show(idx + 1); });
+  box.addEventListener('click', function (e) { if (e.target === box) close(); });
+  document.addEventListener('keydown', function (e) {
+    if (box.hidden) return;
+    if (e.key === 'Escape') close();
+    if (e.key === 'ArrowLeft') show(idx - 1);
+    if (e.key === 'ArrowRight') show(idx + 1);
+  });
 })();
