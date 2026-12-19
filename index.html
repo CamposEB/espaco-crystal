@@ -32,7 +32,7 @@
 {"@context":"https://schema.org","@type":"EventVenue","name":"Espaço Crystal Festas","description":"Espaço intimista, arborizado e com piscina em Iguaba Grande para casamentos, 15 anos, aniversários, eventos em geral, aluguel por hora para empresas, reuniões, workshops e cursos. Área kids com brinquedos.","url":"https://camposeb.github.io/espaco-crystal/","image":"https://camposeb.github.io/espaco-crystal/assets/og-capa.jpg","telephone":"+55 21 98171-7172","address":{"@type":"PostalAddress","streetAddress":"R. Eng. Neves da Rocha, 509 — Cidade Nova","addressLocality":"Iguaba Grande","addressRegion":"RJ","postalCode":"28960-000","addressCountry":"BR"},"geo":{"@type":"GeoCoordinates","latitude":-22.8346229,"longitude":-42.2141491},"openingHours":["Mo-Fr 08:00-17:00","Sa 09:00-13:00","Su 09:00-12:00"],"aggregateRating":{"@type":"AggregateRating","ratingValue":"4.6","reviewCount":"34"},"sameAs":["https://www.instagram.com/espaco_crystal","https://www.instagram.com/espaco_crystall"]}
 </script>
 <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@500;600;700&family=Jost:wght@300;400;500;600&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="css/style.css?v=20261219-7">
+<link rel="stylesheet" href="css/style.css?v=20261219-8">
 </head>
 <body>
 
@@ -234,12 +234,16 @@
     <p class="kicker center">Galeria</p>
     <h2 class="center">Momentos que já aconteceram aqui</h2>
     <div class="gallery">
-      <img class="wide" src="assets/galeria-casamento.jpg" alt="Mesa de casamento com bolo e parede de flores" loading="lazy">
-      <img src="assets/galeria-15anos.jpg" alt="Família em festa de 15 anos com balões azuis" loading="lazy">
-      <img src="assets/galeria-infantil.jpg" alt="Decoração de festa infantil com balões coloridos" loading="lazy">
-      <img src="assets/evento-aniversario.jpg" alt="Salão do Espaço Crystal decorado para festa infantil com balões" loading="lazy">
-      <img src="assets/galeria-baloes.jpg" alt="Convidada sorrindo em festa com balões" loading="lazy">
+      <figure class="wide"><img src="assets/galeria-casamento.jpg" alt="Mesa de casamento com bolo e parede de flores" loading="lazy" decoding="async"><figcaption>Casamentos</figcaption></figure>
+      <figure class="tall"><img src="assets/galeria-15anos.jpg" alt="Família em festa de 15 anos com balões azuis" loading="lazy" decoding="async"><figcaption>15 anos</figcaption></figure>
+      <figure><img src="assets/galeria-infantil.jpg" alt="Decoração de festa infantil com balões coloridos" loading="lazy" decoding="async"><figcaption>Aniversários</figcaption></figure>
+      <figure><img src="assets/galeria-pista.jpg" alt="Pista e salão do Espaço Crystal" loading="lazy" decoding="async"><figcaption>Salão e pista</figcaption></figure>
+      <figure class="tall"><img src="assets/evento-casamento.jpg" alt="Bolo de casamento com flores no Espaço Crystal" loading="lazy" decoding="async"><figcaption>Detalhes</figcaption></figure>
+      <figure class="wide"><img src="assets/evento-aniversario.jpg" alt="Salão do Espaço Crystal decorado para festa com balões" loading="lazy" decoding="async"><figcaption>Eventos em geral</figcaption></figure>
+      <figure><img src="assets/galeria-baloes.jpg" alt="Convidada sorrindo em festa com balões" loading="lazy" decoding="async"><figcaption>Momentos</figcaption></figure>
+      <figure><img src="assets/evento-corporativo.jpg" alt="Buffet servido em evento no Espaço Crystal" loading="lazy" decoding="async"><figcaption>Buffet</figcaption></figure>
     </div>
+    <p class="center gallery-hint">Toque numa foto para ampliar</p>
     <p class="center muted">Veja mais nos Instagrams <a href="https://www.instagram.com/espaco_crystall" target="_blank" rel="noopener">@espaco_crystall</a> e <a href="https://www.instagram.com/espaco_crystal" target="_blank" rel="noopener">@espaco_crystal</a></p>
   </div>
 </section>
@@ -295,7 +299,7 @@
   <div class="wrap quote-wrap">
     <p class="kicker">Orçamento rápido</p>
     <h2>Pedir orçamento</h2>
-    <p class="quote-intro">Nome, tipo de festa e número de convidados são necessários. O restante ajuda, mas não trava o envio. Nada fica salvo neste site: a mensagem abre pronta no seu WhatsApp.</p>
+    <p class="quote-intro">Preencha rapidinho: a mensagem abre pronta no seu WhatsApp, sem nada ficar salvo neste site.</p>
     <form id="quote-form" novalidate>
       <div class="field">
         <label for="q-name">Seu nome</label>
@@ -325,26 +329,9 @@
           <input id="q-guests" name="convidados" type="number" min="1" inputmode="numeric" placeholder="Ex.: 100" required>
         </div>
       </div>
-      <div class="field-row">
-        <div class="field">
-          <label for="q-time">Horário previsto <span>(opcional)</span></label>
-          <input id="q-time" name="horario" type="time">
-        </div>
-        <div class="field">
-          <label for="q-duration">Duração / horas <span>(opcional)</span></label>
-          <input id="q-duration" name="duracao" type="text" placeholder="Ex.: 5 horas ou aluguel por hora">
-        </div>
-      </div>
-      <fieldset class="field checks">
-        <legend>O que você procura? <span>(opcional)</span></legend>
-        <label><input type="checkbox" name="extras" value="Buffet completo"> Buffet completo</label>
-        <label><input type="checkbox" name="extras" value="Área kids"> Área kids</label>
-        <label><input type="checkbox" name="extras" value="Aluguel por hora"> Aluguel por hora</label>
-        <label><input type="checkbox" name="extras" value="Visita ao espaço"> Visita ao espaço</label>
-      </fieldset>
       <div class="field">
         <label for="q-notes">Algo mais que devemos saber? <span>(opcional)</span></label>
-        <textarea id="q-notes" name="observacoes" rows="4" placeholder="Conte um pouco sobre a sua ideia, horário, buffet, decoração..."></textarea>
+        <textarea id="q-notes" name="observacoes" rows="3" placeholder="Horário, buffet, decoração ou outra ideia..."></textarea>
       </div>
       <p class="quote-error" id="quote-error" role="alert" hidden>Preencha nome, tipo de evento e número de convidados para continuar.</p>
       <button class="quote-submit" type="submit">
@@ -383,9 +370,9 @@
 <div class="lightbox" id="lightbox" hidden role="dialog" aria-label="Foto ampliada">
   <button class="lb-close" aria-label="Fechar">×</button>
   <button class="lb-prev" aria-label="Foto anterior">‹</button>
-  <img id="lb-img" alt="">
+  <figure class="lb-figure"><img id="lb-img" alt=""><figcaption id="lb-caption"></figcaption></figure>
   <button class="lb-next" aria-label="Próxima foto">›</button>
 </div>
-<script src="js/main.js?v=20261219-7"></script>
+<script src="js/main.js?v=20261219-8"></script>
 </body>
 </html>

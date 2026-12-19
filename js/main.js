@@ -24,9 +24,6 @@
     var dateValue = document.getElementById('q-date').value;
     var guests = document.getElementById('q-guests').value.trim();
     var notes = document.getElementById('q-notes').value.trim();
-    var time = document.getElementById('q-time').value;
-    var duration = document.getElementById('q-duration').value.trim();
-    var extras = Array.prototype.map.call(form.querySelectorAll('input[name="extras"]:checked'), function (c) { return c.value; });
     var error = document.getElementById('quote-error');
     if (!name || !type || !guests) {
       error.hidden = false;
@@ -45,9 +42,6 @@
       lines.push('Data prevista: ' + parts[2] + '/' + parts[1] + '/' + parts[0]);
     }
     lines.push('Nº aproximado de convidados: ' + guests);
-    if (time) lines.push('Horário previsto: ' + time);
-    if (duration) lines.push('Duração: ' + duration);
-    if (extras.length) lines.push('Procuro: ' + extras.join(', '));
     if (notes) lines.push('Observações: ' + notes);
     window.open('https://wa.me/5521981717172?text=' + encodeURIComponent(lines.join('\n')), '_blank', 'noopener');
   });
@@ -77,11 +71,13 @@
   var box = document.getElementById('lightbox');
   if (!box || !imgs.length) return;
   var lbImg = document.getElementById('lb-img');
+  var lbCaption = document.getElementById('lb-caption');
   var idx = 0;
   function show(i) {
     idx = (i + imgs.length) % imgs.length;
     lbImg.src = imgs[idx].src;
     lbImg.alt = imgs[idx].alt;
+    if (lbCaption) lbCaption.textContent = imgs[idx].alt + '  ·  ' + (idx + 1) + ' de ' + imgs.length;
     box.hidden = false;
     document.body.style.overflow = 'hidden';
   }
@@ -91,6 +87,14 @@
   box.querySelector('.lb-prev').addEventListener('click', function () { show(idx - 1); });
   box.querySelector('.lb-next').addEventListener('click', function () { show(idx + 1); });
   box.addEventListener('click', function (e) { if (e.target === box) close(); });
+  var touchX = null;
+  box.addEventListener('touchstart', function (e) { touchX = e.changedTouches[0].clientX; }, { passive: true });
+  box.addEventListener('touchend', function (e) {
+    if (touchX === null) return;
+    var dx = e.changedTouches[0].clientX - touchX;
+    if (Math.abs(dx) > 45) show(idx + (dx < 0 ? 1 : -1));
+    touchX = null;
+  }, { passive: true });
   document.addEventListener('keydown', function (e) {
     if (box.hidden) return;
     if (e.key === 'Escape') close();
