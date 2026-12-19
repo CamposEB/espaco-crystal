@@ -1,0 +1,40 @@
+name: Extrair demo
+on:
+  workflow_dispatch:
+permissions:
+  contents: write
+jobs:
+  extrair:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Extrair ZIP na raiz e ajustar og
+        run: |
+          set -e
+          rm -rf _extraido _raiz
+          mkdir -p _extraido _raiz
+          unzip -o espaco-crystal-github-pages.zip -d _extraido
+          rm -rf _extraido/__MACOSX
+          find _extraido -name .DS_Store -delete
+          if [ -f _extraido/index.html ]; then
+            cp -a _extraido/. _raiz/
+          else
+            inner="$(find _extraido -mindepth 2 -maxdepth 3 -name index.html | head -n 1)"
+            if [ -n "$inner" ]; then
+              cp -a "$(dirname "$inner")"/. _raiz/
+            else
+              cp -a _extraido/. _raiz/
+            fi
+          fi
+          rm -rf _raiz/.github
+          cp -a _raiz/. .
+          rm -rf _extraido _raiz espaco-crystal-github-pages.zip
+          grep -rlE 'camposeb\.github\.io/' --include='*.html' --include='*.htm' . | xargs -r sed -i -E 's#(camposeb\.github\.io/)[A-Za-z0-9._-]+#\1espaco-cristal#g'
+          ls -la
+          test -f index.html
+          grep -i 'og:' index.html || true
+          git config user.name 'github-actions[bot]'
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          git add -A
+          git commit -m 'Publica demo Espaco Cristal na raiz'
+          git push
