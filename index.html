@@ -41,8 +41,9 @@
     <a href="#eventos">Eventos</a>
     <a href="#galeria">Galeria</a>
     <a href="#localizacao">Localização</a>
+    <a href="#orcamento">Orçamento</a>
   </nav>
-  <a class="btn-whats" href="https://wa.me/5521981717172?text=Ol%C3%A1!%20Vim%20pelo%20site%20e%20quero%20um%20or%C3%A7amento%20para%20meu%20evento%20no%20Espa%C3%A7o%20Crystal." target="_blank" rel="noopener">
+  <a class="btn-whats" href="#orcamento">
     <svg viewBox="0 0 32 32" aria-hidden="true"><path d="M16 3C9.4 3 4 8.3 4 14.9c0 2.4.7 4.7 2 6.7L4 29l7.6-2c1.3.7 2.8 1.1 4.4 1.1 6.6 0 12-5.3 12-11.9S22.6 3 16 3zm0 21.7c-1.5 0-2.9-.4-4.2-1.1l-.3-.2-3.1.8.8-3-.2-.3c-.8-1.3-1.3-2.9-1.3-4.5C7.7 11.4 11.4 7.7 16 7.7s8.3 3.7 8.3 8.3-3.7 8.7-8.3 8.7zm4.6-6.2c-.3-.1-1.5-.7-1.7-.8-.2-.1-.4-.1-.6.1-.2.3-.6.8-.8 1-.1.2-.3.2-.5.1-.3-.1-1.1-.4-2-1.3-.8-.7-1.3-1.5-1.4-1.8-.2-.3 0-.4.1-.6l.4-.5c.1-.2.2-.3.3-.5.1-.2 0-.4 0-.5l-.8-1.9c-.2-.5-.4-.4-.6-.4h-.5c-.2 0-.5.1-.7.3-.2.3-.9.9-.9 2.1s.9 2.4 1.1 2.6c.1.2 1.9 2.9 4.6 4 .6.3 1.1.4 1.5.6.6.2 1.2.2 1.6.1.5-.1 1.5-.6 1.7-1.2.2-.6.2-1.1.2-1.2-.1-.1-.2-.2-.5-.3z"/></svg>
     Pedir orçamento no WhatsApp
   </a>
@@ -56,7 +57,7 @@
     <h1>Espaço Crystal</h1>
     <p class="hero-sub">Um espaço intimista, arborizado e com piscina para o dia mais importante da sua vida.</p>
     <div class="hero-actions">
-      <a class="btn-gold" href="https://wa.me/5521981717172?text=Ol%C3%A1!%20Vim%20pelo%20site%20e%20quero%20um%20or%C3%A7amento%20para%20meu%20evento%20no%20Espa%C3%A7o%20Crystal." target="_blank" rel="noopener">Pedir orçamento</a>
+      <a class="btn-gold" href="#orcamento">Pedir orçamento</a>
       <a class="btn-ghost" href="#galeria">Ver fotos do espaço</a>
     </div>
     <p class="hero-rating">★ 4,6 no Google · 34 avaliações</p>
@@ -157,11 +158,49 @@
   </div>
 </section>
 
-<section class="cta-final">
-  <div class="wrap center">
-    <h2>Sua data pode ser a próxima aqui</h2>
-    <p>Conte pra gente o tipo de evento e a data que você imagina. Respondemos pelo WhatsApp com o orçamento e os próximos passos.</p>
-    <a class="btn-gold big" href="https://wa.me/5521981717172?text=Ol%C3%A1!%20Vim%20pelo%20site%20e%20quero%20um%20or%C3%A7amento%20para%20meu%20evento%20no%20Espa%C3%A7o%20Crystal." target="_blank" rel="noopener">Pedir orçamento no WhatsApp</a>
+<section class="section quote-section" id="orcamento">
+  <div class="wrap quote-wrap">
+    <p class="kicker">Orçamento rápido</p>
+    <h2>Pedir orçamento</h2>
+    <p class="quote-intro">Nome, tipo de festa e número de convidados são necessários. O restante ajuda, mas não trava o envio. Nada fica salvo neste site: a mensagem abre pronta no seu WhatsApp.</p>
+    <form id="quote-form" novalidate>
+      <div class="field">
+        <label for="q-name">Seu nome</label>
+        <input id="q-name" name="nome" type="text" autocomplete="name" placeholder="Como podemos chamar você?" required>
+      </div>
+      <div class="field">
+        <label for="q-type">Tipo de evento</label>
+        <select id="q-type" name="tipo" required>
+          <option value="">Selecione</option>
+          <option>Casamento</option>
+          <option>Mini wedding</option>
+          <option>Festa de 15 anos</option>
+          <option>Aniversário</option>
+          <option>Evento corporativo</option>
+          <option>Outro evento</option>
+        </select>
+      </div>
+      <div class="field-row">
+        <div class="field">
+          <label for="q-date">Data prevista <span>(opcional)</span></label>
+          <input id="q-date" name="data" type="date">
+        </div>
+        <div class="field">
+          <label for="q-guests">Nº aproximado de convidados</label>
+          <input id="q-guests" name="convidados" type="number" min="1" inputmode="numeric" placeholder="Ex.: 100" required>
+        </div>
+      </div>
+      <div class="field">
+        <label for="q-notes">Algo mais que devemos saber? <span>(opcional)</span></label>
+        <textarea id="q-notes" name="observacoes" rows="4" placeholder="Conte um pouco sobre a sua ideia, horário, buffet, decoração..."></textarea>
+      </div>
+      <p class="quote-error" id="quote-error" role="alert" hidden>Preencha nome, tipo de evento e número de convidados para continuar.</p>
+      <button class="quote-submit" type="submit">
+        <svg viewBox="0 0 32 32" aria-hidden="true"><path d="M16 3C9.4 3 4 8.3 4 14.9c0 2.4.7 4.7 2 6.7L4 29l7.6-2c1.3.7 2.8 1.1 4.4 1.1 6.6 0 12-5.3 12-11.9S22.6 3 16 3zm0 21.7c-1.5 0-2.9-.4-4.2-1.1l-.3-.2-3.1.8.8-3-.2-.3c-.8-1.3-1.3-2.9-1.3-4.5C7.7 11.4 11.4 7.7 16 7.7s8.3 3.7 8.3 8.3-3.7 8.7-8.3 8.7zm4.6-6.2c-.3-.1-1.5-.7-1.7-.8-.2-.1-.4-.1-.6.1-.2.3-.6.8-.8 1-.1.2-.3.2-.5.1-.3-.1-1.1-.4-2-1.3-.8-.7-1.3-1.5-1.4-1.8-.2-.3 0-.4.1-.6l.4-.5c.1-.2.2-.3.3-.5.1-.2 0-.4 0-.5l-.8-1.9c-.2-.5-.4-.4-.6-.4h-.5c-.2 0-.5.1-.7.3-.2.3-.9.9-.9 2.1s.9 2.4 1.1 2.6c.1.2 1.9 2.9 4.6 4 .6.3 1.1.4 1.5.6.6.2 1.2.2 1.6.1.5-.1 1.5-.6 1.7-1.2.2-.6.2-1.1.2-1.2-.1-.1-.2-.2-.5-.3z"/></svg>
+        Enviar pelo WhatsApp
+      </button>
+      <p class="quote-note">Você confere a mensagem antes de enviar. Atendimento: (21) 98171-7172.</p>
+    </form>
   </div>
 </section>
 

@@ -12,3 +12,37 @@
     lastY = y;
   }, { passive: true });
 })();
+
+// Formulário de orçamento: monta a mensagem e abre no WhatsApp da empresa
+(function () {
+  var form = document.getElementById('quote-form');
+  if (!form) return;
+  form.addEventListener('submit', function (event) {
+    event.preventDefault();
+    var name = document.getElementById('q-name').value.trim();
+    var type = document.getElementById('q-type').value;
+    var dateValue = document.getElementById('q-date').value;
+    var guests = document.getElementById('q-guests').value.trim();
+    var notes = document.getElementById('q-notes').value.trim();
+    var error = document.getElementById('quote-error');
+    if (!name || !type || !guests) {
+      error.hidden = false;
+      (!name ? document.getElementById('q-name') : !type ? document.getElementById('q-type') : document.getElementById('q-guests')).focus();
+      return;
+    }
+    error.hidden = true;
+    var lines = [
+      'Olá! Vim pelo site do Espaço Crystal e quero pedir um orçamento.',
+      '',
+      'Nome: ' + name,
+      'Tipo de evento: ' + type
+    ];
+    if (dateValue) {
+      var parts = dateValue.split('-');
+      lines.push('Data prevista: ' + parts[2] + '/' + parts[1] + '/' + parts[0]);
+    }
+    lines.push('Nº aproximado de convidados: ' + guests);
+    if (notes) lines.push('Observações: ' + notes);
+    window.open('https://wa.me/5521981717172?text=' + encodeURIComponent(lines.join('\n')), '_blank', 'noopener');
+  });
+})();
