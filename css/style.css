@@ -179,3 +179,13 @@ header nav a:hover::after{width:100%}
 #quote-form .quote-submit{display:flex!important;width:100%!important;align-items:center!important;justify-content:center!important;gap:10px!important;background:#1faa55!important;color:#fff!important;border:0!important;border-radius:14px!important;padding:17px 24px!important;font-weight:700!important;font-size:1.08rem!important;cursor:pointer!important}
 #quote-form .quote-submit svg{width:24px!important;height:24px!important;max-width:24px!important;fill:#fff!important;flex:none!important}
 @media(max-width:560px){#quote-form{padding:22px 18px!important}.field-row{grid-template-columns:1fr!important}}
+
+/* Rodapé ações v4 */
+.footer-actions{display:flex;flex-wrap:wrap;justify-content:center;gap:12px;margin:22px auto 8px}
+.footer-btn{display:inline-flex;align-items:center;gap:9px;padding:12px 20px;border-radius:999px;color:#fff!important;font-weight:700;text-decoration:none;box-shadow:0 8px 22px rgba(0,0,0,.28)}
+.footer-btn svg{width:22px;height:22px;fill:#fff;flex:none}
+.footer-btn.instagram{background:linear-gradient(45deg,#f9ce34,#ee2a7b,#6228d7)}
+.footer-btn.whats{background:#1faa55}
+.portfolio-link{display:inline-flex;align-items:center;gap:7px;vertical-align:middle;padding:7px 13px;border:1px solid rgba(201,162,75,.65);border-radius:999px;color:var(--gold-light)!important;font-weight:700}
+.portfolio-link svg{width:18px;height:18px;fill:currentColor}
+@media(max-width:560px){.footer-actions{flex-direction:column;align-items:stretch;max-width:320px}.footer-btn{justify-content:center}}
